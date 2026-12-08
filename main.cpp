@@ -108,9 +108,30 @@ void clearList(Node** head)
 }
 
 //Создание списка из массива
-void buildListFromArray(Node** head, int *mas, int size)
+void buildListFromArray(Node** head, int* mas, int size)
 {
-    //????????????????????
+    clearList(head);
+
+    if (size <= 0 || mas == nullptr)
+        return;
+
+    Node* tail = nullptr;
+
+    for (int i = 0; i < size; i++)
+    {
+        Node* newNode = createNode(mas[i]);
+
+        if (*head == nullptr)
+        {
+            *head = newNode;
+            tail = newNode;
+        }
+        else
+        {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
 }
 
 
