@@ -27,7 +27,7 @@
 
 // ============================================================
 struct Node {
-    int   value;
+    int value;
     Node* next;
 };
 
@@ -95,9 +95,16 @@ Node* createNode(int value)
 // Подумайте, почему тут двойной указатель. Напришите ответ в комментариях кода
 void clearList(Node** head)
 {
-    //Реализовать самостоятельно
+    Node* current = *head;
 
+    while (current != nullptr)
+    {
+        Node* temp = current;
+        current = current->next;
+        delete temp;
+    }
 
+    *head = nullptr;
 }
 
 //Создание списка из массива
