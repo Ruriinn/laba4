@@ -222,17 +222,29 @@ int* createArray(int size, int minVal, int maxVal, int type)
 }
 
 
-//!!!!Нужно сгенерировать данные , что бы увидеть результат!!!
 void generateNewData()
 {
-    //Тут задается общее количество переменных. и генерируются данные
     const int SIZE = 16;
-    //int *arr = createArray(SIZE, g.genMin, g.genMax, g.arrayType);
-    //createListFromArray(g.head, arr)
-    //Инициализация состояния g
-    //    g.size     = SIZE;
-    //    g.maxValue = findMax(g.head);
-    //    if (g.maxValue < 1) g.maxValue = 1;
+
+    int* arr = createArray(
+        SIZE,
+        g.genMin,
+        g.genMax,
+        g.arrayType
+        );
+
+    if (arr == nullptr)
+        return;
+
+    buildListFromArray(&g.head, arr, SIZE);
+
+    free(arr);
+
+    g.size = SIZE;
+    g.maxValue = findMax(g.head);
+
+    if (g.maxValue < 1)
+        g.maxValue = 1;
 }
 
 // ============================================================
