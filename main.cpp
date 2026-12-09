@@ -92,7 +92,7 @@ Node* createNode(int value)
     return n;
 }
 
-// Подумайте, почему тут двойной указатель. Напришите ответ в комментариях кода
+// Двойной указатель нужен, чтобы изменить сам указатель на начало списка
 void clearList(Node** head)
 {
     Node* current = *head;
@@ -148,8 +148,78 @@ int findMax(Node* head)
 //                     Генерация данных. Тут используем вашу функцию по генерации данных
 // ============================================================
 
-//int * crateArray(int size, int minVal, int maxVal, int type)
+int* createArray(int size, int minVal, int maxVal, int type)
+{
+    int* arr;
+    int i;
+    int temp;
+    int range;
+    int uniqueCount;
 
+    if (size <= 0)
+        return nullptr;
+
+    if (minVal > maxVal)
+    {
+        temp = minVal;
+        minVal = maxVal;
+        maxVal = temp;
+    }
+
+    range = maxVal - minVal + 1;
+
+    arr = (int*)malloc(size * sizeof(int));
+
+    if (arr == nullptr)
+        return nullptr;
+
+    // 0 — случайный массив
+    if (type == 0)
+    {
+        for (i = 0; i < size; i++)
+        {
+            arr[i] = minVal + rand() % range;
+        }
+    }
+
+    // 1 — обратный порядок
+    else if (type == 1)
+    {
+        for (i = 0; i < size; i++)
+        {
+            arr[i] = maxVal - (i * (range - 1)) / (size > 1 ? size - 1 : 1);
+        }
+    }
+
+    // 2 — почти отсортированный массив
+    else if (type == 2)
+    {
+        for (i = 0; i < size; i++)
+        {
+            arr[i] = minVal + (i * (range - 1)) / (size > 1 ? size - 1 : 1);
+        }
+
+        for (i = 0; i < size - 1; i += 4)
+        {
+            temp = arr[i];
+            arr[i] = arr[i + 1];
+            arr[i + 1] = temp;
+        }
+    }
+
+    // 3 — мало уникальных значений
+    else if (type == 3)
+    {
+        uniqueCount = (range < 4) ? range : 4;
+
+        for (i = 0; i < size; i++)
+        {
+            arr[i] = minVal + rand() % uniqueCount;
+        }
+    }
+
+    return arr;
+}
 
 
 //!!!!Нужно сгенерировать данные , что бы увидеть результат!!!
