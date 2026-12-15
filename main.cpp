@@ -346,14 +346,64 @@ bool stepBubble()
 // -------------------- Ваша сортировка -----------------
 bool someSort()
 {
+    if (g.head == NULL || g.size < 2)
+        return true;
 
+    // Фаза перемещения
+    if (g.phase == PhaseMove)
+    {
+        if (!g.innerStarted)
+        {
+            g.iNode = g.head;
+            g.innerStarted = true;
+        }
 
-    return false;
-}
-// -------------------- Insertion --------------------
-bool stepInsertion()
-{
-    //Эта функция не нужна, убрать!
+        if (g.iNode == NULL || g.iNode->next == NULL)
+            return true;
+
+        startBlink(g.iNode, g.iNode->next);
+
+        return false;
+    }
+
+    // Фаза сравнения и обмена
+    if (g.phase == PhaseAction)
+    {
+        Node* nextNode = g.iNode->next;
+
+        g.comparing1 = g.iNode;
+        g.comparing2 = nextNode;
+
+        g.comparisons++;
+
+        if (g.iNode->value > nextNode->value)
+        {
+            int temp = g.iNode->value;
+            g.iNode->value = nextNode->value;
+            nextNode->value = temp;
+
+            g.swaps++;
+
+            // После обмена начинаем проверку с начала
+            g.iNode = g.head;
+        }
+        else
+        {
+            // Если порядок правильный, переходим дальше
+            g.iNode = g.iNode->next;
+        }
+
+        g.comparing1 = NULL;
+        g.comparing2 = NULL;
+
+        // Если дошли до конца, сортировка завершена
+        if (g.iNode == NULL || g.iNode->next == NULL)
+            return true;
+
+        g.phase = PhaseMove;
+
+        return false;
+    }
 
     return false;
 }
@@ -452,7 +502,7 @@ public:
 
         comboAlgo = new QComboBox;
         comboAlgo->addItem("Bubble Sort");
-        comboAlgo->addItem("Your SORT!!!!!!");
+        comboAlgo->addItem("Simple Sort");
 
 
 
@@ -564,11 +614,15 @@ private slots:
         // ----- Движение индексов или действие -----
         bool done = false;
 
-        // Разберитесь, как работает оператор switch!!!!!!!
+        switch (g.algo)
+        {
+        case 0:
+            done = stepBubble();
+            break;
 
-        switch (g.algo) {
-        case 0: done = stepBubble();     break;
-
+        case 1:
+            done = someSort();
+            break;
         }
 
         updateStats();
@@ -645,7 +699,7 @@ private:
     void updateStats()
     {
         // что здесь объявляем????
-        const char* names[] = {"Bubble"};
+        const char* names[] = {"Bubble", "Simple"};
 
         statsLabel->setText(
             QString("[%1]   Сравнений: %2    Обменов: %3    Элементов: %4")
